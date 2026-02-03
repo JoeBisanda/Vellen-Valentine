@@ -35,9 +35,9 @@ html, body {
     background: rgba(255,255,255,0.9);
     border-radius: 24px;
     padding: 60px 40px 150px;
-    max-width: 800px;
+    max-width: 700px;
     width: 92%;
-    min-height: 50vh;
+    min-height: 60vh;
     box-shadow: 0 15px 40px rgba(255,0,0,0.25);
     position: relative;
     z-index: 5;
@@ -89,100 +89,147 @@ h1 {
 .yes { background:#ff4d6d; color:white; cursor:pointer; }
 .no  { background:#ccc; color:#666; cursor:not-allowed; }
 
-/* Floating Hearts */
+/* ===== Winged Hearts ===== */
 .hearts { position: fixed; inset: 0; pointer-events:none; z-index:1; }
+
 .heart {
-    position:absolute;width:26px;height:26px;background:red;
-    transform:rotate(45deg);animation:floatUp 8s linear infinite;
+    position:absolute;
+    width:26px;
+    height:26px;
+    background:red;
+    transform:rotate(45deg);
+    animation:floatUp 10s linear infinite;
 }
 .heart::before,.heart::after{
-    content:"";position:absolute;width:26px;height:26px;
-    background:red;border-radius:50%;
+    content:"";
+    position:absolute;
+    width:26px;
+    height:26px;
+    background:red;
+    border-radius:50%;
 }
 .heart::before{top:-13px;}
 .heart::after{left:-13px;}
+
+/* Wings */
+.wing {
+    position:absolute;
+    width:18px;
+    height:10px;
+    border-radius:50%;
+    background:white;
+    opacity:0.9;
+    animation:flap 1s ease-in-out infinite;
+}
+.left-wing { left:-18px; top:8px; transform-origin:right center; }
+.right-wing{ right:-18px; top:8px; transform-origin:left center; }
+
+@keyframes flap {
+    0%,100%{ transform:rotate(20deg); }
+    50%{ transform:rotate(-20deg); }
+}
+
 @keyframes floatUp{
     0%{transform:translateY(100vh) rotate(45deg);opacity:0;}
     20%{opacity:1;}
     100%{transform:translateY(-120vh) rotate(45deg);opacity:0;}
 }
-.heart:nth-child(1){ left:10%; animation-delay:0s; }
-.heart:nth-child(2){ left:30%; animation-delay:2s; }
-.heart:nth-child(3){ left:50%; animation-delay:4s; }
-.heart:nth-child(4){ left:70%; animation-delay:1s; }
-.heart:nth-child(5){ left:85%; animation-delay:3s; }
 
+/* ===== Falling Rose Petals ===== */
+.petals { position:fixed; inset:0; pointer-events:none; z-index:2; }
+
+.petal {
+    position:absolute;
+    width:18px;
+    height:18px;
+    background: radial-gradient(circle at 30% 30%, #ff7a9e, #c2185b);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(45deg);
+    animation: fall 12s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes fall {
+    0%{ transform:translateY(-10vh) rotate(0deg); opacity:0;}
+    20%{ opacity:1;}
+    100%{ transform:translateY(110vh) rotate(360deg); opacity:0;}
+}
+
+/* Mobile */
+@media (max-width:600px){
+    h1{font-size:2.2rem;}
+    .card{padding:35px 20px 130px;}
+}
 </style>
 </head>
 
 <body>
 
+<!-- Winged Hearts -->
 <div class="hearts">
-  <div class="heart"></div>
-  <div class="heart"></div>
-  <div class="heart"></div>
-  <div class="heart"></div>
-  <div class="heart"></div>
+  <div class="heart" style="left:10%">
+    <div class="wing left-wing"></div><div class="wing right-wing"></div>
+  </div>
+  <div class="heart" style="left:30%">
+    <div class="wing left-wing"></div><div class="wing right-wing"></div>
+  </div>
+  <div class="heart" style="left:50%">
+    <div class="wing left-wing"></div><div class="wing right-wing"></div>
+  </div>
+  <div class="heart" style="left:70%">
+    <div class="wing left-wing"></div><div class="wing right-wing"></div>
+  </div>
+  <div class="heart" style="left:85%">
+    <div class="wing left-wing"></div><div class="wing right-wing"></div>
+  </div>
 </div>
 
-<!-- PAGE 1 -->
+<!-- Rose Petals -->
+<div class="petals">
+  <div class="petal" style="left:5%"></div>
+  <div class="petal" style="left:20%"></div>
+  <div class="petal" style="left:40%"></div>
+  <div class="petal" style="left:60%"></div>
+  <div class="petal" style="left:80%"></div>
+</div>
+
+<!-- PAGES -->
 <div id="p1" class="page">
   <div class="card">
     <h1>Dear Vellen...</h1>
-    <div class="nav">
-      <span></span>
-      <a href="#p2">Next ➜</a>
-    </div>
+    <div class="nav"><span></span><a href="#p2">Next ➜</a></div>
   </div>
 </div>
 
-<!-- PAGE 2 -->
 <div id="p2" class="page">
   <div class="card">
     <h1>I know I haven’t done my best in ensuring your peace and happiness lately...</h1>
-    <div class="nav">
-      <a href="#p1">⟵ Back</a>
-      <a href="#p3">Next ➜</a>
-    </div>
+    <div class="nav"><a href="#p1">⟵ Back</a><a href="#p3">Next ➜</a></div>
   </div>
 </div>
 
-<!-- PAGE 3 -->
 <div id="p3" class="page">
   <div class="card">
     <h1>But I simply cannot live with the idea of you doubting my intentions</h1>
-    <div class="nav">
-      <a href="#p2">⟵ Back</a>
-      <a href="#p4">Next ➜</a>
-    </div>
+    <div class="nav"><a href="#p2">⟵ Back</a><a href="#p4">Next ➜</a></div>
   </div>
 </div>
 
-<!-- PAGE 4 -->
 <div id="p4" class="page">
   <div class="card">
     <h1>Nakupenda sana. Please be my Valentine, for every year till we die.</h1>
-    <div class="nav">
-      <a href="#p3">⟵ Back</a>
-      <a href="#p5">Next ➜</a>
-    </div>
+    <div class="nav"><a href="#p3">⟵ Back</a><a href="#p5">Next ➜</a></div>
   </div>
 </div>
 
-<!-- PAGE 5 -->
 <div id="p5" class="page">
   <div class="card">
     <h1>Love, Joe ❤️</h1>
-
     <div class="choice">
         <button class="yes" onclick="alert('She said YES! 💖')">Yes, I will</button>
         <button class="no" disabled>No, I won’t</button>
     </div>
-
-    <div class="nav">
-      <a href="#p4">⟵ Back</a>
-      <a href="#p1">Start Again ↺</a>
-    </div>
+    <div class="nav"><a href="#p4">⟵ Back</a><a href="#p1">Start Again ↺</a></div>
   </div>
 </div>
 
