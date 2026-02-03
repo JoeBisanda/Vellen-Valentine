@@ -34,7 +34,7 @@ html, body {
 .card {
     background: rgba(255,255,255,0.9);
     border-radius: 24px;
-    padding: 60px 40px 150px;
+    padding: 60px 40px 40px;
     max-width: 700px;
     width: 92%;
     min-height: 60vh;
@@ -47,16 +47,14 @@ h1 {
     font-family: 'Great Vibes', cursive;
     font-size: 3rem;
     color: #d1004f;
+    margin-bottom: 40px;
 }
 
 /* Navigation */
 .nav {
-    position: absolute;
-    bottom: 25px;
-    width: 100%;
     display: flex;
     justify-content: space-between;
-    padding: 0 40px;
+    margin-top: 20px;
 }
 .nav a {
     text-decoration: none;
@@ -69,25 +67,6 @@ h1 {
     transition: 0.2s;
 }
 .nav a:hover { background:#ff1f4b; transform:scale(1.05); }
-
-/* Choice buttons */
-.choice {
-    position: absolute;
-    bottom: 70px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-}
-.choice button {
-    padding: 12px 26px;
-    border-radius: 30px;
-    border: none;
-    font-weight: 700;
-    box-shadow: 0 4px 12px rgba(255,0,0,0.3);
-}
-.yes { background:#ff4d6d; color:white; cursor:pointer; }
-.no  { background:#ccc; color:#666; cursor:not-allowed; }
 
 /* ===== Winged Hearts ===== */
 .hearts { position: fixed; inset: 0; pointer-events:none; z-index:1; }
@@ -158,7 +137,7 @@ h1 {
 /* Mobile */
 @media (max-width:600px){
     h1{font-size:2.2rem;}
-    .card{padding:35px 20px 130px;}
+    .card{padding:35px 20px 35px;}
 }
 </style>
 </head>
@@ -167,21 +146,11 @@ h1 {
 
 <!-- Winged Hearts -->
 <div class="hearts">
-  <div class="heart" style="left:10%">
-    <div class="wing left-wing"></div><div class="wing right-wing"></div>
-  </div>
-  <div class="heart" style="left:30%">
-    <div class="wing left-wing"></div><div class="wing right-wing"></div>
-  </div>
-  <div class="heart" style="left:50%">
-    <div class="wing left-wing"></div><div class="wing right-wing"></div>
-  </div>
-  <div class="heart" style="left:70%">
-    <div class="wing left-wing"></div><div class="wing right-wing"></div>
-  </div>
-  <div class="heart" style="left:85%">
-    <div class="wing left-wing"></div><div class="wing right-wing"></div>
-  </div>
+  <div class="heart" style="left:10%"><div class="wing left-wing"></div><div class="wing right-wing"></div></div>
+  <div class="heart" style="left:30%"><div class="wing left-wing"></div><div class="wing right-wing"></div></div>
+  <div class="heart" style="left:50%"><div class="wing left-wing"></div><div class="wing right-wing"></div></div>
+  <div class="heart" style="left:70%"><div class="wing left-wing"></div><div class="wing right-wing"></div></div>
+  <div class="heart" style="left:85%"><div class="wing left-wing"></div><div class="wing right-wing"></div></div>
 </div>
 
 <!-- Rose Petals -->
@@ -225,10 +194,6 @@ h1 {
 <div id="p5" class="page">
   <div class="card">
     <h1>Love, Joe ❤️</h1>
-    <div class="choice">
-        <button class="yes" onclick="alert('She said YES! 💖')">Yes, I will</button>
-        <button class="no" disabled>No, I won’t</button>
-    </div>
     <div class="nav"><a href="#p4">⟵ Back</a><a href="#p1">Start Again ↺</a></div>
   </div>
 </div>
