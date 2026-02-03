@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Vellen ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffb6c1, #fff0f5);
+    overflow: hidden;
+}
+
+/* Pages */
+.page {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+}
+.page:target, #p1 { display: flex; }
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.9);
+    border-radius: 24px;
+    padding: 60px 40px 150px;
+    max-width: 800px;
+    width: 92%;
+    min-height: 50vh;
+    box-shadow: 0 15px 40px rgba(255,0,0,0.25);
+    position: relative;
+    z-index: 5;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #d1004f;
+}
+
+/* Navigation */
+.nav {
+    position: absolute;
+    bottom: 25px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+.nav a {
+    text-decoration: none;
+    background: #ff4d6d;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(255,0,0,0.4);
+    transition: 0.2s;
+}
+.nav a:hover { background:#ff1f4b; transform:scale(1.05); }
+
+/* Choice buttons */
+.choice {
+    position: absolute;
+    bottom: 70px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.choice button {
+    padding: 12px 26px;
+    border-radius: 30px;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(255,0,0,0.3);
+}
+.yes { background:#ff4d6d; color:white; cursor:pointer; }
+.no  { background:#ccc; color:#666; cursor:not-allowed; }
+
+/* Floating Hearts */
+.hearts { position: fixed; inset: 0; pointer-events:none; z-index:1; }
+.heart {
+    position:absolute;width:26px;height:26px;background:red;
+    transform:rotate(45deg);animation:floatUp 8s linear infinite;
+}
+.heart::before,.heart::after{
+    content:"";position:absolute;width:26px;height:26px;
+    background:red;border-radius:50%;
+}
+.heart::before{top:-13px;}
+.heart::after{left:-13px;}
+@keyframes floatUp{
+    0%{transform:translateY(100vh) rotate(45deg);opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-120vh) rotate(45deg);opacity:0;}
+}
+.heart:nth-child(1){ left:10%; animation-delay:0s; }
+.heart:nth-child(2){ left:30%; animation-delay:2s; }
+.heart:nth-child(3){ left:50%; animation-delay:4s; }
+.heart:nth-child(4){ left:70%; animation-delay:1s; }
+.heart:nth-child(5){ left:85%; animation-delay:3s; }
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts">
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+</div>
+
+<!-- PAGE 1 -->
+<div id="p1" class="page">
+  <div class="card">
+    <h1>Dear Vellen...</h1>
+    <div class="nav">
+      <span></span>
+      <a href="#p2">Next ➜</a>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="page">
+  <div class="card">
+    <h1>I know I haven’t done my best in ensuring your peace and happiness lately...</h1>
+    <div class="nav">
+      <a href="#p1">⟵ Back</a>
+      <a href="#p3">Next ➜</a>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="page">
+  <div class="card">
+    <h1>But I simply cannot live with the idea of you doubting my intentions</h1>
+    <div class="nav">
+      <a href="#p2">⟵ Back</a>
+      <a href="#p4">Next ➜</a>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="p4" class="page">
+  <div class="card">
+    <h1>Nakupenda sana. Please be my Valentine, for every year till we die.</h1>
+    <div class="nav">
+      <a href="#p3">⟵ Back</a>
+      <a href="#p5">Next ➜</a>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div id="p5" class="page">
+  <div class="card">
+    <h1>Love, Joe ❤️</h1>
+
+    <div class="choice">
+        <button class="yes" onclick="alert('She said YES! 💖')">Yes, I will</button>
+        <button class="no" disabled>No, I won’t</button>
+    </div>
+
+    <div class="nav">
+      <a href="#p4">⟵ Back</a>
+      <a href="#p1">Start Again ↺</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
